@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bashir Fight Gear | Student project by Ahmad Bashir</title>
+<style>
+:root{--ink:#14161c;--nav:#15171f;--nav2:#242835;--acc:#ffb020;--hot:#e23744;--bg:#fff;--card:#fff;--line:#e3e5ea;--mut:#60656f;--link:#0b6b8a;--stage:#f4f5f7}
+body.dark{--ink:#eceef3;--bg:#111318;--card:#181b22;--line:#2c303b;--mut:#a0a6b3;--link:#67c7e3;--stage:#1f232c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:14px/1.45 system-ui,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:var(--link);text-decoration:none;cursor:pointer}a:hover{text-decoration:underline}
+button,select,input{font:inherit}button{cursor:pointer}
+header{background:var(--nav);color:#fff;display:flex;align-items:center;gap:14px;padding:8px 16px;flex-wrap:wrap}
+.hbox{border:1px solid transparent;border-radius:4px;padding:4px 7px;cursor:pointer;line-height:1.2;background:none;color:#fff;text-align:left}
+.hbox:hover{border-color:#fff}.hbox small{display:block;color:#c6c9d1;font-size:11px}
+.logo{font-weight:900;font-size:21px;letter-spacing:-.5px}.logo b{color:var(--acc)}
+.search{flex:1;min-width:240px;display:flex;height:40px;border-radius:6px;overflow:hidden;background:#fff;position:relative}
+.search select{border:0;background:#e9ebef;color:#222;padding:0 8px}
+.search input{flex:1;min-width:0;border:0;padding:0 12px;outline:0;color:#111}
+.search button{border:0;background:var(--acc);width:48px;font-size:18px}
+#results{position:absolute;display:none;z-index:30;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:0 12px 30px #0004;width:min(520px,92vw);margin-top:2px}
+#results div{display:flex;gap:10px;align-items:center;padding:8px 12px;cursor:pointer}#results div:hover{background:var(--stage)}#results svg{width:42px;height:42px}
+.cart{font-weight:800;font-size:16px}.cart i{font-style:normal;background:var(--acc);color:#111;border-radius:20px;padding:1px 8px;margin-right:4px}
+nav{background:var(--nav2);color:#fff;display:flex;gap:4px;padding:4px 12px;overflow-x:auto;white-space:nowrap}
+nav .hbox{padding:5px 9px;text-decoration:none}
+.notice{background:#fff3d6;color:#5a3d00;text-align:center;padding:7px 12px;font-size:13px}
+.crumbs{padding:10px 18px;color:var(--mut);font-size:12px}
+main{display:grid;grid-template-columns:minmax(300px,1.15fr) minmax(300px,1fr) 250px;gap:26px;padding:0 18px 24px;max-width:1500px;margin:auto}
+.gallery{display:flex;gap:10px;position:sticky;top:10px;align-self:start}
+.thumbs{display:flex;flex-direction:column;gap:8px}
+.thumbs button{width:56px;height:56px;border:1px solid var(--line);border-radius:8px;background:var(--stage);padding:3px}
+.thumbs button.on{border:2px solid var(--acc);box-shadow:0 0 0 3px #ffb02044}
+.thumbs svg,.stage svg{width:100%;height:100%;display:block}
+.stage{flex:1;aspect-ratio:1;background:var(--stage);border-radius:14px;overflow:hidden;cursor:zoom-in;max-height:600px}
+.stage svg{transition:transform .12s}
+.hint{text-align:center;color:var(--mut);font-size:12px;margin-top:6px}
+h1{font-size:23px;line-height:1.3;font-weight:600}
+.stars{color:#e8900c;letter-spacing:1px}
+hr{border:0;border-top:1px solid var(--line);margin:12px 0}
+.deal{display:inline-block;background:var(--hot);color:#fff;font-size:12px;font-weight:700;border-radius:4px;padding:3px 8px;margin-bottom:6px}
+.price{font-size:29px}.price sup{font-size:14px}.off{color:var(--hot);font-size:25px;margin-right:8px}
+.was{color:var(--mut);font-size:12px}
+.opts{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+.opts button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:7px 12px;display:flex;align-items:center;gap:7px}
+.opts button.on{border:2px solid var(--link);font-weight:700}
+.dot{width:14px;height:14px;border-radius:50%;border:1px solid #0003}
+table{border-collapse:collapse}td{padding:3px 18px 3px 0;vertical-align:top}td:first-child{font-weight:700}
+ul{padding-left:18px}li{margin-bottom:5px}
+.buy{border:1px solid var(--line);border-radius:12px;padding:16px;align-self:start;background:var(--card)}
+.stock{color:#12805c;font-size:18px;margin:8px 0}
+.btn{width:100%;border:0;border-radius:22px;padding:10px;margin-top:8px;background:#ffd21f;color:#111;font-weight:600}
+.btn.now{background:#ff9d1f}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:hover{filter:brightness(.95)}
+section{max-width:1464px;margin:0 auto;padding:20px 18px;border-top:1px solid var(--line)}
+h2{font-size:19px;margin-bottom:14px}
+.bundle{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.bundle label{width:170px;display:block;font-size:12px}.bundle .pic{background:var(--stage);border-radius:10px;width:120px;height:120px;margin-bottom:4px}
+.pic svg,.card svg{width:100%;height:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;transition:.15s;background:var(--card)}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 20px #0002}
+.card .pic{height:150px;background:var(--stage);border-radius:8px;margin-bottom:8px}
+.review{border-bottom:1px solid var(--line);padding:10px 0;max-width:720px}
+.bar{display:flex;gap:10px;align-items:center;max-width:360px;font-size:12px}.bar span{flex:1;height:12px;border-radius:4px;background:var(--stage);overflow:hidden}.bar span i{display:block;height:100%;background:var(--acc)}
+.top{display:block;width:100%;background:#343a4a;color:#fff;border:0;padding:12px}
+footer{background:var(--nav);color:#c6c9d1;text-align:center;padding:24px 16px}footer a{color:var(--acc)}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(360px,100%);background:var(--card);box-shadow:-10px 0 30px #0005;transform:translateX(110%);transition:.25s;z-index:40;padding:16px;overflow:auto}
+#drawer.open{transform:none}
+.row{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}.row svg{width:60px;height:60px;flex:none}.row div{flex:1;font-size:13px}
+.row button{border:1px solid var(--line);background:none;color:var(--ink);border-radius:6px;width:28px;height:28px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#12805c;color:#fff;padding:11px 20px;border-radius:30px;opacity:0;transition:.25s;pointer-events:none;z-index:50;text-align:center}
+#toast.on{opacity:1}
+@media(max-width:1050px){main{grid-template-columns:1fr 1fr}.buy{grid-column:1/-1}}
+@media(max-width:700px){main{grid-template-columns:1fr}.gallery{position:static;flex-direction:column-reverse}.thumbs{flex-direction:row;flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header>
+  <button class="hbox logo" data-go="gloves">🥊 BASHIR<b>FIGHT</b></button>
+  <button class="hbox" data-msg="Delivery is simulated in this demo"><small>Deliver to</small>📍 Nesher</button>
+  <div class="search">
+    <select id="cat" aria-label="Category"><option value="">All</option><option>Gloves</option><option>Protection</option><option>Training</option></select>
+    <input id="q" placeholder="Search Bashir Fight Gear" autocomplete="off" aria-label="Search">
+    <button id="go" aria-label="Search">🔍</button>
+  </div>
+  <button class="hbox" id="theme">🌓 Theme</button>
+  <button class="hbox" data-msg="Demo project: there are no accounts"><small>Hello, fighter</small>Account &amp; Lists</button>
+  <button class="hbox" data-msg="Demo project: no real orders"><small>Returns</small>&amp; Orders</button>
+  <button class="hbox cart" id="cartBtn">🛒 <i id="count">0</i>Cart</button>
+</header>
+<div id="resultsWrap" style="position:relative;max-width:700px;margin:auto"><div id="results"></div></div>
+<nav id="nav"></nav>
+<div class="notice">🎓 Student project by Ahmad Bashir. This is not a real store: nothing is sold and no payment is taken.</div>
+<div class="crumbs" id="crumbs"></div>
+<main>
+  <div>
+    <div class="gallery">
+      <div class="thumbs" id="thumbs"></div>
+      <div class="stage" id="stage"></div>
+    </div>
+    <div class="hint">Hover a thumbnail to change the picture · hover the picture to zoom</div>
+  </div>
+  <div id="info"></div>
+  <aside class="buy" id="buy"></aside>
+</main>
+<section><h2>Frequently bought together</h2><div class="bundle" id="bundle"></div></section>
+<section><h2>More gear for your training</h2><div class="grid" id="grid"></div></section>
+<section id="reviews"></section>
+<button class="top" onclick="scrollTo({top:0,behavior:'smooth'})">Back to top</button>
+<footer>Built with HTML, CSS and JavaScript by <b>Ahmad Bashir</b> · <a href="https://github.com/absheer330">github.com/absheer330</a><br>All drawings are original SVG. Products and reviews are fictional sample data.</footer>
+<aside id="drawer"></aside>
+<div id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s);
+const P={
+ gloves:{art:'glove',cat:'Gloves',name:'Bashir Pro Kickboxing Gloves, Layered Foam, Wide Wrist Strap, for Sparring and Bag Work',short:'Pro Kickboxing Gloves',price:249,was:299,rate:4.7,n:212,sizes:['10 oz','12 oz','14 oz','16 oz'],spec:{Material:'Synthetic leather',Closure:'Hook and loop strap',Use:'Sparring, pads, heavy bag',Lining:'Breathable mesh'},about:['Layered foam spreads the impact over the knuckles.','Wide strap keeps the wrist straight.','Mesh palm lets your hands breathe in long rounds.','Sizes from 10 to 16 oz.']},
+ shin:{art:'shin',cat:'Protection',name:'Bashir Shin and Instep Guards, Thick Padding with Double Strap',short:'Shin Guards',price:189,was:229,rate:4.6,n:98,sizes:['S','M','L','XL'],spec:{Material:'Synthetic leather',Closure:'Two back straps',Use:'Kickboxing and Muay Thai',Coverage:'Shin and instep'},about:['Covers the shin and the top of the foot.','Two straps stop the guard from turning.','Easy to wipe clean after training.','Four sizes.']},
+ head:{art:'head',cat:'Protection',name:'Bashir Sparring Headgear with Cheek Protection and Open View',short:'Sparring Headgear',price:219,was:259,rate:4.4,n:64,sizes:['S/M','L/XL'],spec:{Material:'Synthetic leather',Closure:'Laces and chin strap',Use:'Sparring',Coverage:'Forehead, cheeks, ears'},about:['Padded forehead, cheeks and ears.','Open shape keeps a wide view.','Adjustable top laces.','Soft chin strap.']},
+ wraps:{art:'wraps',cat:'Training',name:'Bashir Cotton Hand Wraps, 4.5 m, Thumb Loop (Pair)',short:'Hand Wraps 4.5 m',price:39,was:49,rate:4.8,n:431,sizes:['3.5 m','4.5 m'],spec:{Material:'Cotton blend',Closure:'Hook and loop',Use:'Under the gloves',Pack:'2 wraps'},about:['Supports wrist and knuckles.','Thumb loop for quick wrapping.','Machine washable.','Sold as a pair.']},
+ bag:{art:'bag',cat:'Training',name:'Bashir Heavy Punching Bag with Hanging Chains',short:'Heavy Punching Bag',price:449,was:529,rate:4.5,n:57,sizes:['90 cm','120 cm','150 cm'],spec:{Material:'Reinforced vinyl',Closure:'Steel chains and swivel',Use:'Punches and kicks',Filling:'Sold pre-filled'},about:['Reinforced seams for daily rounds.','Swivel hook included.','Long enough for low kicks in the taller sizes.','Ceiling mount not included.']}
+};
+const C={Red:['#d8262f','#8e1119'],Black:['#2b2e36','#0d0e12'],Blue:['#1f63d6','#0d3478']};
+let id='gloves',color='Red',size=1,view=0,qty=1,uid=0;
+
+/* ---------- original SVG drawings ---------- */
+const wm=(x,y,s,f='#fff')=>`<text x="${x}" y="${y}" font-family="Arial" font-weight="900" font-size="${s}" text-anchor="middle" fill="${f}">BASHIR</text>`;
+const shape={
+ glove:g=>`<path d="M118 250 C80 215 62 150 92 102 C122 52 215 42 265 80 C292 100 302 135 297 168 C318 158 345 172 340 205 C335 245 300 262 270 250 L262 290 L130 290 Z" fill="url(#${g})"/><path d="M297 168 C280 180 272 205 274 232" stroke="#0006" stroke-width="6" fill="none"/><rect x="122" y="282" width="150" height="74" rx="14" fill="#16181e"/><rect x="122" y="300" width="150" height="12" fill="#ffb020"/>${wm(197,340,22)}<path d="M112 120 C135 82 195 70 240 88" stroke="#fff6" stroke-width="12" fill="none" stroke-linecap="round"/>`,
+ shin:g=>`<path d="M140 45 Q200 25 260 45 L242 270 L275 345 Q200 385 125 345 L158 270 Z" fill="url(#${g})"/><path d="M200 55 V260" stroke="#0005" stroke-width="7"/><path d="M158 270 Q200 292 242 270" stroke="#fff8" stroke-width="7" fill="none"/><rect x="132" y="112" width="136" height="24" rx="8" fill="#16181e"/><rect x="142" y="212" width="116" height="24" rx="8" fill="#16181e"/>${wm(200,182,25)}`,
+ head:g=>`<path d="M85 200 C78 85 140 42 200 42 C260 42 322 85 315 200 L305 295 Q265 330 250 278 L255 205 Q245 158 200 158 Q155 158 145 205 L150 278 Q135 330 95 295 Z" fill="url(#${g})"/><path d="M155 300 Q200 360 245 300" stroke="#16181e" stroke-width="18" fill="none"/><path d="M178 52 l44 20 M222 52 l-44 20" stroke="#fff" stroke-width="5"/><circle cx="112" cy="220" r="20" fill="#0006"/><circle cx="288" cy="220" r="20" fill="#0006"/>${wm(200,128,27)}`,
+ wraps:g=>[135,265].map((x,i)=>`<g transform="translate(${x} ${i?235:165})"><circle r="82" fill="url(#${g})"/>${[64,46,28].map(r=>`<circle r="${r}" fill="none" stroke="#fff5" stroke-width="3"/>`).join('')}<circle r="14" fill="#16181e"/><path d="M60 55 q45 25 20 75" stroke="url(#${g})" stroke-width="28" fill="none" stroke-linecap="round"/></g>`).join('')+wm(135,128,20),
+ bag:g=>`<path d="M200 15 L148 80 M200 15 L252 80 M200 15 V80" stroke="#8b909c" stroke-width="7" stroke-dasharray="11 4"/><rect x="132" y="76" width="136" height="300" rx="34" fill="url(#${g})"/><rect x="132" y="112" width="136" height="16" fill="#16181e"/><rect x="132" y="322" width="136" height="16" fill="#16181e"/><circle cx="200" cy="225" r="52" fill="#fff2"/>${wm(200,234,26)}<path d="M152 140 V300" stroke="#fff5" stroke-width="10" stroke-linecap="round"/>`
+};
+const VIEWS=['Front','Side','Pair','Detail','Size guide','In the ring'];
+function svg(pid,col,v=0){
+ const g='g'+(++uid),[a,b]=C[col],p=P[pid],s=shape[p.art](g);
+ const def=`<defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>`;
+ const shadow='<ellipse cx="200" cy="378" rx="125" ry="11" fill="#0002"/>';
+ let body=shadow+s;
+ if(v==1) body=shadow+`<g transform="translate(400 0) scale(-1 1)">${s}</g>`;
+ if(v==2) body=shadow+`<g transform="translate(-22 75) scale(.66)">${s}</g><g transform="translate(422 45) scale(-.66 .66)">${s}</g>`;
+ if(v==3) body=`<g transform="translate(-200 -150) scale(2)">${s}</g>`;
+ if(v==4) body=`<g transform="translate(60 15) scale(.7)">${s}</g><text x="200" y="318" text-anchor="middle" font-family="Arial" font-weight="700" font-size="19" fill="#777">Available sizes</text><text x="200" y="352" text-anchor="middle" font-family="Arial" font-size="17" fill="#777">${p.sizes.join('  ·  ')}</text>`;
+ if(v==5) body=`<rect width="400" height="400" fill="#181b26"/><path d="M110 0 L30 400 H370 L290 0 Z" fill="#fff1"/>${[268,312,356].map((y,i)=>`<path d="M0 ${y} H400" stroke="${i==1?'#fff':'#e23744'}" stroke-width="7" opacity=".6"/>`).join('')}${s}`;
+ return `<svg viewBox="0 0 400 400" role="img" aria-label="${p.short}, ${VIEWS[v]} view">${def}${body}</svg>`;
+}
+
+/* ---------- page ---------- */
+const money=n=>'₪'+n.toLocaleString('en-US');
+const stars=r=>`<span class="stars">${'★'.repeat(Math.round(r))}${'☆'.repeat(5-Math.round(r))}</span>`;
+function setView(i){view=i;$('#stage').innerHTML=svg(id,color,i);[...$('#thumbs').children].forEach((b,j)=>b.classList.toggle('on',i==j))}
+function gallery(){
+ $('#thumbs').innerHTML=VIEWS.map((v,i)=>`<button title="${v}" data-v="${i}">${svg(id,color,i)}</button>`).join('');
+ [...$('#thumbs').children].forEach(b=>b.onmouseenter=b.onfocus=b.onclick=()=>setView(+b.dataset.v));
+ setView(view);
+}
+function render(){
+ const p=P[id],off=Math.round((1-p.price/p.was)*100);
+ $('#crumbs').textContent=`Sports › Martial Arts › Kickboxing › ${p.cat} › ${p.short}`;
+ $('#info').innerHTML=`<h1>${p.name} (${color})</h1><a href="#" data-scroll>Visit the Bashir Store</a>
+ <div>${p.rate} ${stars(p.rate)} <a data-scroll>(${p.n} sample ratings)</a></div><hr>
+ <span class="deal">Limited time deal</span><div><span class="off">-${off}%</span><span class="price">${money(p.price)}</span></div><div class="was">List price: <s>${money(p.was)}</s></div><hr>
+ <div>Colour: <b>${color}</b></div><div class="opts">${Object.keys(C).map(c=>`<button data-c="${c}" class="${c==color?'on':''}"><span class="dot" style="background:${C[c][0]}"></span>${c}</button>`).join('')}</div>
+ <div>Size: <b>${p.sizes[size]}</b></div><div class="opts">${p.sizes.map((s,i)=>`<button data-s="${i}" class="${i==size?'on':''}">${s}</button>`).join('')}</div>
+ <table>${Object.entries(p.spec).map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('')}</table><hr>
+ <h2>About this item</h2><ul>${p.about.map(t=>`<li>${t}</li>`).join('')}</ul>`;
+ $('#buy').innerHTML=`<div class="price">${money(p.price)}</div><div class="was">Free delivery in this demo</div><div class="stock">In Stock</div>
+ <label>Quantity: <select id="qty">${[1,2,3,4,5].map(n=>`<option ${n==qty?'selected':''}>${n}</option>`).join('')}</select></label>
+ <button class="btn" id="add">Add to Cart</button><button class="btn now" id="now">Buy Now</button><hr>
+ <table class="was"><tr><td>Ships from</td><td>Bashir Fight Gear</td></tr><tr><td>Returns</td><td>30 days (sample)</td></tr><tr><td>Payment</td><td>None, demo only</td></tr></table>
+ <button class="btn ghost" data-msg="Saved to your list (demo)">Add to List</button>`;
+ $('#qty').onchange=e=>qty=+e.target.value;
+ $('#add').onclick=()=>add(id,color,p.sizes[size],qty);
+ $('#now').onclick=()=>{add(id,color,p.sizes[size],qty);openCart()};
+ const set=[id,...['wraps','shin','gloves','head'].filter(k=>k!=id).slice(0,2)];
+ $('#bundle').innerHTML=set.map((k,i)=>`${i?'<b>＋</b>':''}<label><div class="pic">${svg(k,color)}</div><input type="checkbox" checked value="${k}"> ${P[k].short}<br><b>${money(P[k].price)}</b></label>`).join('')+'<div><div>Total: <b class="price" id="total"></b></div><button class="btn" id="addSet">Add selected to Cart</button></div>';
+ const sel=()=>[...document.querySelectorAll('#bundle input:checked')].map(i=>i.value);
+ const sum=()=>$('#total').textContent=money(sel().reduce((t,k)=>t+P[k].price,0));
+ $('#bundle').onchange=sum;sum();
+ $('#addSet').onclick=()=>sel().forEach(k=>add(k,color,P[k].sizes[k==id?size:1],1));
+ $('#grid').innerHTML=Object.keys(P).filter(k=>k!=id).map(k=>`<div class="card" data-go="${k}" tabindex="0"><div class="pic">${svg(k,color)}</div><div>${P[k].short}</div>${stars(P[k].rate)}<div class="price">${money(P[k].price)}</div></div>`).join('');
+ $('#reviews').innerHTML=`<h2>Customer reviews <small class="was">(fictional sample data)</small></h2><div>${stars(p.rate)} <b>${p.rate} out of 5</b></div>
+ ${[[5,72],[4,18],[3,6],[2,3],[1,1]].map(([s,v])=>`<div class="bar">${s} star<span><i style="width:${v}%"></i></span>${v}%</div>`).join('')}
+ <div class="review"><b>Sample review A</b> ${stars(5)}<br>Example text showing how a positive review looks in this layout.</div>
+ <div class="review"><b>Sample review B</b> ${stars(4)}<br>Example text showing how a review with a small remark looks.</div>`;
+ gallery();
+}
+function open_(k){id=k;view=0;size=Math.min(1,P[k].sizes.length-1);qty=1;render();$('#results').style.display='none';scrollTo({top:0,behavior:'smooth'})}
+
+/* ---------- cart ---------- */
+let cart=[];try{cart=JSON.parse(localStorage.getItem('bfg-cart'))||[]}catch(e){}
+function save(){try{localStorage.setItem('bfg-cart',JSON.stringify(cart))}catch(e){}drawCart()}
+function add(k,c,s,n){const i=cart.find(x=>x.k==k&&x.c==c&&x.s==s);i?i.n+=n:cart.push({k,c,s,n});save();toast('✓ Added to cart: '+P[k].short)}
+function drawCart(){
+ $('#count').textContent=cart.reduce((t,x)=>t+x.n,0);
+ $('#drawer').innerHTML=`<button class="btn ghost" data-close>✕ Close</button><h2 style="margin-top:12px">Your cart</h2>${cart.map((x,i)=>`<div class="row">${svg(x.k,x.c)}<div>${P[x.k].short}<br>${x.c}, ${x.s}<br><b>${money(P[x.k].price*x.n)}</b></div><button data-i="${i}" data-d="-1">−</button>${x.n}<button data-i="${i}" data-d="1">+</button></div>`).join('')||'<p>Your cart is empty.</p>'}
+ <h2 style="margin-top:14px">Subtotal: ${money(cart.reduce((t,x)=>t+P[x.k].price*x.n,0))}</h2><button class="btn" data-msg="This is a demo. No order was placed.">Proceed to checkout</button>`;
+}
+const openCart=()=>$('#drawer').classList.add('open');
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1900)}
+
+/* ---------- search, nav, events ---------- */
+function search(){
+ const q=$('#q').value.trim().toLowerCase(),c=$('#cat').value,r=$('#results');
+ const found=Object.keys(P).filter(k=>(!c||P[k].cat==c)&&P[k].name.toLowerCase().includes(q));
+ r.innerHTML=found.map(k=>`<div data-go="${k}" tabindex="0">${svg(k,color)}<span>${P[k].short} · <b>${money(P[k].price)}</b></span></div>`).join('')||'<div>No products found</div>';
+ r.style.display='block';
+}
+$('#q').oninput=$('#q').onfocus=$('#cat').onchange=$('#go').onclick=search;
+$('#q').onkeydown=e=>{if(e.key=='Enter'){const f=$('#results [data-go]');if(f)open_(f.dataset.go)}if(e.key=='Escape')$('#results').style.display='none'};
+$('#nav').innerHTML='<button class="hbox" data-all>☰ All</button>'+Object.keys(P).map(k=>`<button class="hbox" data-go="${k}">${P[k].short}</button>`).join('')+'<button class="hbox" data-msg="Today: up to 20% off (sample)">Today\'s Deals</button>';
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-go],[data-c],[data-s],[data-msg],[data-d],[data-close],[data-scroll],[data-all]');
+ if(!e.target.closest('.search,#results'))$('#results').style.display='none';
+ if(!t)return;const d=t.dataset;
+ if(d.go)open_(d.go);
+ else if(d.c){color=d.c;render()}
+ else if(d.s){size=+d.s;render()}
+ else if(d.msg)toast(d.msg);
+ else if(d.d){cart[d.i].n+=+d.d;if(cart[d.i].n<1)cart.splice(d.i,1);save()}
+ else if('close' in d)$('#drawer').classList.remove('open');
+ else if('scroll' in d){e.preventDefault();$('#reviews').scrollIntoView({behavior:'smooth'})}
+ else if('all' in d){$('#q').value='';$('#cat').value='';search();e.stopPropagation()}
+});
+document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.matches('.card,#results [data-go]'))open_(e.target.dataset.go)});
+$('#cartBtn').onclick=openCart;
+$('#theme').onclick=()=>document.body.classList.toggle('dark');
+const st=$('#stage');
+st.onmousemove=e=>{const r=st.getBoundingClientRect(),s=st.firstElementChild;s.style.transformOrigin=`${(e.clientX-r.left)/r.width*100}% ${(e.clientY-r.top)/r.height*100}%`;s.style.transform='scale(2)'};
+st.onmouseleave=()=>st.firstElementChild.style.transform='';
+render();drawCart();
+</script>
+</body>
+</html>
